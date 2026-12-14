@@ -1,0 +1,746 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pytaint-sast",
+          "version": "1.0.0",
+          "informationUri": "https://example.invalid",
+          "rules": [
+            {
+              "id": "sql_injection",
+              "name": "SqlInjection",
+              "shortDescription": {
+                "text": "sql injection"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "CWE-89",
+                  "A03:2021 Injection"
+                ]
+              }
+            },
+            {
+              "id": "command_injection",
+              "name": "CommandInjection",
+              "shortDescription": {
+                "text": "command injection"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "CWE-78",
+                  "A03:2021 Injection"
+                ]
+              }
+            },
+            {
+              "id": "code_injection",
+              "name": "CodeInjection",
+              "shortDescription": {
+                "text": "code injection"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "CWE-95",
+                  "A03:2021 Injection"
+                ]
+              }
+            },
+            {
+              "id": "insecure_deserialization",
+              "name": "InsecureDeserialization",
+              "shortDescription": {
+                "text": "insecure deserialization"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "CWE-502",
+                  "A08:2021 Software and Data Integrity Failures"
+                ]
+              }
+            },
+            {
+              "id": "xss",
+              "name": "Xss",
+              "shortDescription": {
+                "text": "xss"
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "CWE-79",
+                  "A03:2021 Injection"
+                ]
+              }
+            },
+            {
+              "id": "path_traversal",
+              "name": "PathTraversal",
+              "shortDescription": {
+                "text": "path traversal"
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "CWE-22",
+                  "A01:2021 Broken Access Control"
+                ]
+              }
+            },
+            {
+              "id": "ssrf",
+              "name": "Ssrf",
+              "shortDescription": {
+                "text": "ssrf"
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "CWE-918",
+                  "A10:2021 Server-Side Request Forgery"
+                ]
+              }
+            },
+            {
+              "id": "weak_crypto",
+              "name": "WeakCrypto",
+              "shortDescription": {
+                "text": "weak crypto"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-327",
+                  "A02:2021 Cryptographic Failures"
+                ]
+              }
+            },
+            {
+              "id": "insecure_random",
+              "name": "InsecureRandom",
+              "shortDescription": {
+                "text": "insecure random"
+              },
+              "properties": {
+                "security-severity": "7.5",
+                "tags": [
+                  "security",
+                  "CWE-338",
+                  "A02:2021 Cryptographic Failures"
+                ]
+              }
+            },
+            {
+              "id": "debug_enabled",
+              "name": "DebugEnabled",
+              "shortDescription": {
+                "text": "debug enabled"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-489",
+                  "A05:2021 Security Misconfiguration"
+                ]
+              }
+            },
+            {
+              "id": "hardcoded_secret",
+              "name": "HardcodedSecret",
+              "shortDescription": {
+                "text": "hardcoded secret"
+              },
+              "properties": {
+                "security-severity": "9.5",
+                "tags": [
+                  "security",
+                  "CWE-798",
+                  "A07:2021 Identification and Authentication Failures"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "sql_injection",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.args` reaches `cursor.execute()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "cursor.execute(query)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-89",
+            "owasp": "A03:2021 Injection",
+            "taintPath": [
+              "request.args",
+              "cursor.execute"
+            ]
+          }
+        },
+        {
+          "ruleId": "sql_injection",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.args` reaches `cur.execute()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 37,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "cur.execute(sql)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-89",
+            "owasp": "A03:2021 Injection",
+            "taintPath": [
+              "request.args",
+              "cur.execute"
+            ]
+          }
+        },
+        {
+          "ruleId": "command_injection",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.args` reaches `os.system()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "os.system(\"ping -c 1 \" + host)                          # command injection"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-78",
+            "owasp": "A03:2021 Injection",
+            "taintPath": [
+              "request.args",
+              "os.system"
+            ]
+          }
+        },
+        {
+          "ruleId": "command_injection",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.form` reaches `subprocess.run()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "subprocess.run(f\"tar czf {name}.tgz /data\", shell=True)  # shell=True + taint"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-78",
+            "owasp": "A03:2021 Injection",
+            "taintPath": [
+              "request.form",
+              "subprocess.run"
+            ]
+          }
+        },
+        {
+          "ruleId": "command_injection",
+          "level": "error",
+          "message": {
+            "text": "`shell=True` with user-controlled input"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "subprocess.run(f\"tar czf {name}.tgz /data\", shell=True)  # shell=True + taint"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-78",
+            "owasp": "A03:2021 Injection",
+            "taintPath": []
+          }
+        },
+        {
+          "ruleId": "code_injection",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.args` reaches `eval()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 58,
+                  "startColumn": 16,
+                  "snippet": {
+                    "text": "return str(eval(expr))                                  # code injection"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-95",
+            "owasp": "A03:2021 Injection",
+            "taintPath": [
+              "request.args",
+              "eval"
+            ]
+          }
+        },
+        {
+          "ruleId": "insecure_deserialization",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.data` reaches `pickle.loads()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "state = pickle.loads(blob)                              # insecure deser"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-502",
+            "owasp": "A08:2021 Software and Data Integrity Failures",
+            "taintPath": [
+              "request.data",
+              "pickle.loads"
+            ]
+          }
+        },
+        {
+          "ruleId": "insecure_deserialization",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.data` reaches `yaml.load()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 11,
+                  "snippet": {
+                    "text": "cfg = yaml.load(request.data)                           # unsafe yaml"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-502",
+            "owasp": "A08:2021 Software and Data Integrity Failures",
+            "taintPath": [
+              "request.data",
+              "yaml.load"
+            ]
+          }
+        },
+        {
+          "ruleId": "insecure_deserialization",
+          "level": "error",
+          "message": {
+            "text": "`yaml.load` without SafeLoader executes arbitrary objects"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 11,
+                  "snippet": {
+                    "text": "cfg = yaml.load(request.data)                           # unsafe yaml"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-502",
+            "owasp": "A08:2021 Software and Data Integrity Failures",
+            "taintPath": []
+          }
+        },
+        {
+          "ruleId": "xss",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.args` reaches `make_response()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 78,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "return make_response(html)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-79",
+            "owasp": "A03:2021 Injection",
+            "taintPath": [
+              "request.args",
+              "make_response"
+            ]
+          }
+        },
+        {
+          "ruleId": "path_traversal",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.args` reaches `send_file()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "return send_file(\"/var/data/\" + fn)                     # path traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-22",
+            "owasp": "A01:2021 Broken Access Control",
+            "taintPath": [
+              "request.args",
+              "send_file"
+            ]
+          }
+        },
+        {
+          "ruleId": "ssrf",
+          "level": "error",
+          "message": {
+            "text": "user-controlled data from `request.args` reaches `requests.get()` without sanitisation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 90,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "return requests.get(target).text                        # SSRF"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-918",
+            "owasp": "A10:2021 Server-Side Request Forgery",
+            "taintPath": [
+              "request.args",
+              "requests.get"
+            ]
+          }
+        },
+        {
+          "ruleId": "weak_crypto",
+          "level": "warning",
+          "message": {
+            "text": "`hashlib.md5` is cryptographically broken; use SHA-256 or bcrypt/argon2 for passwords"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 94,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "return hashlib.md5(pw.encode()).hexdigest()             # weak crypto"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-327",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "taintPath": []
+          }
+        },
+        {
+          "ruleId": "insecure_random",
+          "level": "error",
+          "message": {
+            "text": "`random.randint` is not cryptographically secure; use `secrets`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 16,
+                  "snippet": {
+                    "text": "return str(random.randint(0, 10 ** 12))                 # insecure random token"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-338",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "taintPath": []
+          }
+        },
+        {
+          "ruleId": "weak_crypto",
+          "level": "error",
+          "message": {
+            "text": "TLS certificate verification disabled (`verify=False`)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "return requests.get(\"https://partner.test/api\", verify=False)   # no TLS verify"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-295",
+            "owasp": "A02:2021 Cryptographic Failures",
+            "taintPath": []
+          }
+        },
+        {
+          "ruleId": "debug_enabled",
+          "level": "warning",
+          "message": {
+            "text": "debug mode enabled; leaks stack traces and enables the Werkzeug console"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 111,
+                  "startColumn": 5,
+                  "snippet": {
+                    "text": "app.run(debug=True)                                     # debug enabled"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-489",
+            "owasp": "A05:2021 Security Misconfiguration",
+            "taintPath": []
+          }
+        },
+        {
+          "ruleId": "hardcoded_secret",
+          "level": "error",
+          "message": {
+            "text": "AWS access key id committed to source"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "AWS_KEY = \"AKIA3QM7XZ4PLTVK9BWD\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-798",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "taintPath": []
+          }
+        },
+        {
+          "ruleId": "hardcoded_secret",
+          "level": "error",
+          "message": {
+            "text": "API secret key committed to source"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 15,
+                  "snippet": {
+                    "text": "STRIPE_KEY = \"sk-live-4eC39HqLyjWDarjtT1zdp7dc9xK2\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-798",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "taintPath": []
+          }
+        },
+        {
+          "ruleId": "hardcoded_secret",
+          "level": "error",
+          "message": {
+            "text": "database URI with password committed to source"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "C:/Users/User/Desktop/Final proj/portfolio/sec-02-sast-taint-analyzer/testcases/vulnerable_app.py"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 11,
+                  "snippet": {
+                    "text": "DB_URI = \"postgresql://admin:Sup3rS3cretPassw0rd@prod-db.internal:5432/main\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "cwe": "CWE-798",
+            "owasp": "A07:2021 Identification and Authentication Failures",
+            "taintPath": []
+          }
+        }
+      ]
+    }
+  ]
+}
